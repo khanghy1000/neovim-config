@@ -1,11 +1,11 @@
-return {
-  'jiaoshijie/undotree',
-  dependencies = 'nvim-lua/plenary.nvim',
-  config = true,
-  keys = { -- load the plugin only when using it's keybinding:
-    { '<leader>u', "<cmd>lua require('undotree').toggle()<cr>", desc = '[U]ndotree' },
-  },
-  opts = {
-    position = 'right',
-  },
+local function gh(repo) return 'https://github.com/' .. repo end
+
+vim.pack.add {
+  gh 'jiaoshijie/undotree',
+  gh 'nvim-lua/plenary.nvim',
 }
+require('undotree').setup {
+  position = 'right',
+}
+
+vim.keymap.set('n', '<leader>u', function() require('undotree').toggle() end, { desc = '[U]ndotree' })

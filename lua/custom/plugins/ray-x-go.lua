@@ -1,16 +1,15 @@
-return {
-  'ray-x/go.nvim',
-  dependencies = { -- optional packages
-    'ray-x/guihua.lua',
-    'neovim/nvim-lspconfig',
-    'nvim-treesitter/nvim-treesitter',
-  },
-  opts = {
-    run_in_floaterm = true,
-    trouble = true,
-    luasnip = true,
-  },
-  event = { 'CmdlineEnter' },
-  ft = { 'go', 'gomod' },
-  build = ':lua require("go.install").update_all_sync()', -- if you need to install/update all binaries
+local function gh(repo) return 'https://github.com/' .. repo end
+
+vim.pack.add {
+  gh 'ray-x/go.nvim',
+  -- optional packages
+  gh 'ray-x/guihua.lua',
+  gh 'neovim/nvim-lspconfig',
+  gh 'nvim-treesitter/nvim-treesitter',
+}
+-- Note: build step ':lua require("go.install").update_all_sync()' should be run manually after install
+require('go').setup {
+  run_in_floaterm = true,
+  trouble = true,
+  luasnip = true,
 }

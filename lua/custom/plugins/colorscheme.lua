@@ -1,3 +1,5 @@
+local function gh(repo) return 'https://github.com/' .. repo end
+
 local function set_color(color)
   local colors = {
     'catppuccin-macchiato',
@@ -14,57 +16,32 @@ local function set_color(color)
   vim.api.nvim_set_hl(0, 'NormalFloat', { bg = 'none' })
 end
 
-return {
-  {
-    'rebelot/kanagawa.nvim',
-    priority = 1000,
-    opts = {
-      transparent = true,
-    },
-    init = function() set_color() end,
-  },
-  {
-    'EdenEast/nightfox.nvim',
-    priority = 1000,
-    opts = { options = { transparent = true } },
-    init = function() set_color() end,
-  },
-  {
-    'catppuccin/nvim',
-    name = 'catppuccin',
-    priority = 1000,
-    opts = {
-      transparent_background = true,
-      custom_highlights = function(colors)
-        return {
-          CmpItemAbbrMatch = { style = {} },
-          CmpItemAbbrMatchFuzzy = { style = {} },
-          -- PmenuSel = { style = {} },
-        }
-      end,
-    },
-    init = function() set_color() end,
-  },
-  {
-    'rose-pine/neovim',
-    name = 'rose-pine',
-    priority = 1000,
-    opts = {
-      styles = {
-        italic = false,
-        transparency = true,
-      },
-    },
-    init = function() set_color() end,
-  },
-  {
-    'mcauley-penney/phobos-anomaly.nvim',
-    priority = 1000,
-    init = function() set_color() end,
-  },
-  {
-    'vague-theme/vague.nvim',
-    priority = 1000,
-    init = function() set_color() end,
+vim.pack.add {
+  gh 'rebelot/kanagawa.nvim',
+  gh 'EdenEast/nightfox.nvim',
+  { src = gh 'catppuccin/nvim', name = 'catppuccin' },
+  { src = gh 'rose-pine/neovim', name = 'rose-pine' },
+  gh 'mcauley-penney/phobos-anomaly.nvim',
+  gh 'vague-theme/vague.nvim',
+}
+
+require('kanagawa').setup { transparent = true }
+require('nightfox').setup { options = { transparent = true } }
+require('catppuccin').setup {
+  transparent_background = true,
+  custom_highlights = function(colors)
+    return {
+      CmpItemAbbrMatch = { style = {} },
+      CmpItemAbbrMatchFuzzy = { style = {} },
+      -- PmenuSel = { style = {} },
+    }
+  end,
+}
+require('rose-pine').setup {
+  styles = {
+    italic = false,
+    transparency = true,
   },
 }
+
+set_color()

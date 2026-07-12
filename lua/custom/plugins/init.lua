@@ -5,15 +5,15 @@
 
 local function gh(repo) return 'https://github.com/' .. repo end
 
-vim.pack.add(gh 'justinmk/vim-gtfo')
-vim.pack.add(gh 'HiPhish/rainbow-delimiters.nvim')
+vim.pack.add{gh 'justinmk/vim-gtfo'}
+vim.pack.add{gh 'HiPhish/rainbow-delimiters.nvim'}
 vim.pack.add { gh 'kevinhwang91/nvim-bqf'}
-vim.pack.add(gh 'tpope/vim-fugitive')
-vim.pack.add(gh 'MagicDuck/grug-far.nvim')
-vim.pack.add { gh 'NvChad/nvim-colorizer.lua' }
+vim.pack.add{gh 'tpope/vim-fugitive'}
+vim.pack.add{gh 'MagicDuck/grug-far.nvim'}
+vim.pack.add { gh 'catgoose/nvim-colorizer.lua' }
 require('colorizer').setup()
 vim.pack.add { gh 'JoosepAlviste/nvim-ts-context-commentstring' }
-require('nvim-ts-context-commentstring').setup {
+require('ts_context_commentstring').setup {
   enable_autocmd = false,
 }
 vim.pack.add { gh 'jinh0/eyeliner.nvim' }

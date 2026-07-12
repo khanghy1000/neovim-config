@@ -20,6 +20,15 @@ for k, v in pairs(extends) do
 end
 require('luasnip.loaders.from_vscode').lazy_load()
 
+vim.pack.add { gh 'zbirenbaum/copilot.lua' }
+require('copilot').setup {
+  suggestion = { enabled = false },
+  panel = { enabled = false },
+  filetypes = {
+    markdown = true,
+    help = true,
+  },
+}
 vim.pack.add { gh 'fang2hou/blink-copilot' }
 
 -- [[ Autocomplete Engine ]]
@@ -87,21 +96,20 @@ require('blink.cmp').setup {
   },
 
   sources = {
-    default = { 'lsp', 'path', 'snippets', 'buffer' },
+    default = { 'lsp', 'path', 'snippets', 'buffer', 'copilot' },
+    providers = {
+      copilot = {
+        name = 'copilot',
+        module = 'blink-copilot',
+        score_offset = 100,
+        async = true,
+      },
+      path = { score_offset = 3 },
+      lsp = { score_offset = 3 },
+      snippets = { score_offset = -1 },
+      buffer = { score_offset = -100 },
+    },
   },
-
-  -- providers = {
-  --   copilot = {
-  --     name = 'copilot',
-  --     module = 'blink-copilot',
-  --     score_offset = 100,
-  --     async = true,
-  --   },
-  --   path = { score_offset = 3 },
-  --   lsp = { score_offset = 3 },
-  --   snippets = { score_offset = -1 },
-  --   buffer = { score_offset = -100 },
-  -- },
 
   snippets = { preset = 'luasnip' },
 

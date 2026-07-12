@@ -98,6 +98,8 @@ vim.o.confirm = true
 
 vim.o.winborder = 'single'
 
+vim.o.termguicolors = true
+
 local os_name = require('custom.utils').get_os_name()
 
 if os_name == 'Windows_NT' then

@@ -1,5 +1,4 @@
-return {
-  'oribarilan/lensline.nvim',
-  event = 'LspAttach',
-  opts = {},
-}
+local function gh(repo) return 'https://github.com/' .. repo end
+
+vim.pack.add { gh 'oribarilan/lensline.nvim' }
+require('lensline').setup {}
