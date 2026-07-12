@@ -16,9 +16,34 @@ vim.keymap.set('n', '<C-c>', function()
   vim.api.nvim_feedkeys(vim.keycode '<esc>', 'n', false)
 end)
 
--- Diagnostic keymaps
+-- Diagnostic Config & Keymaps
+--  See `:help vim.diagnostic.Opts`
+vim.diagnostic.config {
+  update_in_insert = false,
+  severity_sort = true,
+  float = { border = 'rounded', source = 'if_many' },
+  underline = { severity = { min = vim.diagnostic.severity.WARN } },
+
+  -- Can switch between these as you prefer
+  virtual_text = true, -- Text shows up at the end of the line
+  virtual_lines = false, -- Text shows up underneath the line, with virtual lines
+
+  -- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float {
+        bufnr = bufnr,
+        scope = 'cursor',
+        focus = false,
+      }
+    end,
+  },
+}
+
+-- vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 vim.keymap.set('n', '<leader>ld', vim.diagnostic.setloclist, { desc = 'Open [D]iagnostic quickfix list' })
 vim.keymap.set('n', '<leader>k', vim.diagnostic.open_float, { desc = '[K] Show diagnostics under cursor' })
+vim.keymap.set('n', '<leader>td', function() vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end, { desc = '[T]oggle [D]iagnostics' })
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
@@ -97,20 +122,7 @@ vim.keymap.set('n', '<C-f>', '<cmd>silent !tmux neww tmux-sessionizer<CR>')
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-  callback = function() vim.hl.on_yank { timeout = 200 } end,
-})
-
--- Restore cursor position on file open
-vim.api.nvim_create_autocmd('BufReadPost', {
-  desc = 'Restore cursor position on file open',
-  group = vim.api.nvim_create_augroup('kickstart-restore-cursor', { clear = true }),
-  pattern = '*',
-  callback = function()
-    local line = vim.fn.line '\'"'
-    if line > 1 and line <= vim.fn.line '$' then
-      vim.cmd 'normal! g\'"'
-    end
-  end,
+  callback = function() vim.hl.on_yank() end,
 })
 
 -- auto-create missing dirs when saving a file
