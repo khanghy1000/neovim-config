@@ -31,6 +31,12 @@ require('copilot').setup {
 }
 vim.pack.add { gh 'fang2hou/blink-copilot' }
 
+vim.pack.add { gh 'folke/lazydev.nvim' }
+require('lazydev').setup {
+  path = '${3rd}/luv/library',
+  words = { 'vim%.uv' },
+}
+
 -- [[ Autocomplete Engine ]]
 vim.pack.add { { src = gh 'saghen/blink.cmp', version = vim.version.range '1.*' } }
 require('blink.cmp').setup {
@@ -96,8 +102,9 @@ require('blink.cmp').setup {
   },
 
   sources = {
-    default = { 'lsp', 'path', 'snippets', 'buffer', 'copilot' },
+    default = { 'lsp', 'path', 'snippets', 'buffer', 'lazydev', 'copilot' },
     providers = {
+      lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
       copilot = {
         name = 'copilot',
         module = 'blink-copilot',
@@ -124,7 +131,7 @@ require('blink.cmp').setup {
 
   -- Shows a signature help window while you type arguments for a function
   signature = { enabled = true },
-  
+
   cmdline = {
     keymap = {
       preset = 'inherit',
