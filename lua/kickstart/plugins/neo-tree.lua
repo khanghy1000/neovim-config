@@ -16,27 +16,24 @@ require('neo-tree').setup {
       mappings = {
         ['\\'] = 'close_window',
       },
+    },
 
-      filtered_items = {
-        visible = true,
-        hide_gitignored = true,
-        hide_dotfiles = false,
-      },
+    filtered_items = {
+      visible = true,
+      hide_gitignored = true,
+      hide_dotfiles = false,
+    },
 
-      follow_current_file = {
-        enabled = true,
-      },
+    follow_current_file = {
+      enabled = true,
     },
   },
-
 }
 
 vim.api.nvim_create_autocmd('VimEnter', {
   group = vim.api.nvim_create_augroup('vim-enter-open-neo-tree', { clear = true }),
   callback = function()
     ---@diagnostic disable-next-line: param-type-mismatch
-    if vim.fn.argv(0) == '.' or vim.fn.argv(0) == '' or vim.fn.isdirectory(vim.fn.argv(0)) == 1 then
-      vim.cmd 'Neotree toggle action=show'
-    end
+    if vim.fn.argv(0) == '.' or vim.fn.argv(0) == '' or vim.fn.isdirectory(vim.fn.argv(0)) == 1 then vim.cmd 'Neotree toggle action=show' end
   end,
 })
