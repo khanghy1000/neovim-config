@@ -192,11 +192,11 @@ local servers = {
       basedpyright = {
         analysis = {
           typeCheckingMode = 'standard',
-        },
-        inlayHints = {
-          variableTypes = false,
-          callArgumentNames = true,
-          functionReturnTypes = false,
+          inlayHints = {
+            variableTypes = false,
+            callArgumentNames = true,
+            functionReturnTypes = false,
+          },
         },
       },
     },
