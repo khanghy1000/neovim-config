@@ -20,17 +20,6 @@ for k, v in pairs(extends) do
 end
 require('luasnip.loaders.from_vscode').lazy_load()
 
-vim.pack.add { gh 'zbirenbaum/copilot.lua' }
-require('copilot').setup {
-  suggestion = { enabled = false },
-  panel = { enabled = false },
-  filetypes = {
-    markdown = true,
-    help = true,
-  },
-}
-vim.pack.add { gh 'fang2hou/blink-copilot' }
-
 vim.pack.add { gh 'folke/lazydev.nvim' }
 require('lazydev').setup {
   path = '${3rd}/luv/library',
@@ -66,22 +55,6 @@ require('blink.cmp').setup {
 
     -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
     --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
-
-    ['<Tab>'] = {
-      function(cmp)
-        if vim.b[vim.api.nvim_get_current_buf()].nes_state then
-          cmp.hide()
-          return require('copilot-lsp.nes').apply_pending_nes()
-        end
-        if cmp.snippet_active() then
-          return cmp.accept()
-        else
-          return cmp.select_and_accept()
-        end
-      end,
-      'snippet_forward',
-      'fallback',
-    },
   },
 
   appearance = {
@@ -102,15 +75,9 @@ require('blink.cmp').setup {
   },
 
   sources = {
-    default = { 'lsp', 'path', 'snippets', 'buffer', 'lazydev', 'copilot' },
+    default = { 'lsp', 'path', 'snippets', 'buffer', 'lazydev' },
     providers = {
       lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
-      copilot = {
-        name = 'copilot',
-        module = 'blink-copilot',
-        score_offset = 100,
-        async = true,
-      },
       path = { score_offset = 3 },
       lsp = { score_offset = 3 },
       snippets = { score_offset = -1 },
