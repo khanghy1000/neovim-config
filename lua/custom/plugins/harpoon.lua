@@ -1,7 +1,7 @@
 local function gh(repo) return 'https://github.com/' .. repo end
 
 vim.pack.add {
-  { src = gh 'ThePrimeagen/harpoon', version = vim.version.range('harpoon2') },
+  { src = gh 'ThePrimeagen/harpoon', version = 'harpoon2' },
   gh 'nvim-lua/plenary.nvim',
 }
 
