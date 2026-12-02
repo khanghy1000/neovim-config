@@ -154,20 +154,7 @@ local servers = {
   -- eslint = {},
   gopls = {},
   clangd = {},
-  basedpyright = {
-    settings = {
-      basedpyright = {
-        analysis = {
-          typeCheckingMode = 'standard',
-          inlayHints = {
-            variableTypes = false,
-            callArgumentNames = true,
-            functionReturnTypes = false,
-          },
-        },
-      },
-    },
-  },
+  ty = {},
   -- roslyn = {
   --   settings = {
   --     ['csharp|inlay_hints'] = {
