@@ -25,6 +25,7 @@ require('snacks').setup {
           '**/out/**',
           '**/.git/**',
           '**/.venv/**',
+          '**/.pixi/**',
           '**/.svelte-kit/**',
           -- '**/bin/**',
           '**/obj/**',
