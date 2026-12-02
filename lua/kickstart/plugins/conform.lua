@@ -38,7 +38,7 @@ require('conform').setup {
     markdown = { 'prettierd', 'prettier', stop_after_first = true },
     graphql = { 'prettierd', 'prettier', stop_after_first = true },
 
-    python = { 'black' },
+    python = { 'ruff_format' },
     go = { 'gofmt' },
 
     cs = { 'csharpier' },
